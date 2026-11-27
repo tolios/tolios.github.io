@@ -1,0 +1,353 @@
+
+---
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('writing'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  }).toUpperCase();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="An independent publication exploring ideas, observations and the world around us." />
+    <title>Fieldnotes — Independent Publication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="header">
+      <a class="brand" href="/">FIELDNOTES<span>®</span></a>
+      <nav>
+        <a href="#writing">ARCHIVE</a>
+        <a href="#about">ABOUT</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">INDEPENDENT PUBLICATION <span>—</span> VOL. 001</p>
+        <h1>Observations<br />from <em>somewhere.</em></h1>
+        <p class="intro-text">
+          Essays, ideas and observations on life, culture,
+          technology and everything in between.
+        </p>
+      </section>
+
+      <section class="archive" id="writing">
+        <div class="archive-heading">
+          <h2>Latest writing</h2>
+          <span>ALL ARTICLES</span>
+        </div>
+
+        <div class="articles">
+          {articles.map((article, index) => (
+            <article class="article">
+              <a class="image-link" href={`/writing/${article.id}/`}>
+                <img
+                  src={article.data.image}
+                  alt={article.data.imageAlt || article.data.title}
+                  loading="lazy"
+                />
+              </a>
+
+              <div class="article-info">
+                <p class="meta">
+                  {article.data.category}
+                  <span>·</span>
+                  {formatDate(article.data.date)}
+                </p>
+
+                <h3>
+                  <a href={`/writing/${article.id}/`}>
+                    {article.data.title}
+                  </a>
+                </h3>
+
+                <p class="description">{article.data.description}</p>
+              </div>
+
+              <span class="number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <p class="eyebrow">ABOUT THIS PUBLICATION</p>
+        <p>
+          An independent space for thinking, writing and
+          looking a little closer at the world.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="/">FIELDNOTES<span>®</span></a>
+      <span>INDEPENDENTLY PUBLISHED · 2026</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #fafaf8;
+    color: #17283b;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .header {
+    height: 76px;
+    padding: 0 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e8e9e7;
+  }
+
+  .brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+
+  .brand span {
+    color: #3475a5;
+    font-size: 9px;
+    vertical-align: top;
+    margin-left: 3px;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a, .eyebrow, .archive-heading span,
+  .meta, .number, footer span {
+    font-family: "DM Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    color: #64717c;
+  }
+
+  .intro {
+    padding: 105px 9% 85px;
+    max-width: 1000px;
+  }
+
+  .eyebrow {
+    color: #477fa6;
+  }
+
+  .eyebrow span {
+    color: #a6afb5;
+  }
+
+  h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(62px, 8vw, 94px);
+    font-weight: 400;
+    line-height: .98;
+    letter-spacing: -2px;
+    margin: 35px 0 25px;
+  }
+
+  h1 em {
+    color: #477fa6;
+    font-weight: 400;
+  }
+
+  .intro-text {
+    max-width: 410px;
+    color: #687581;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .archive {
+    padding: 55px 9% 90px;
+    border-top: 1px solid #e8e9e7;
+  }
+
+  .archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .archive-heading span {
+    color: #929ba1;
+  }
+
+  .article {
+    display: grid;
+    grid-template-columns: 190px 1fr 30px;
+    gap: 28px;
+    align-items: center;
+    padding: 22px 0;
+    border-top: 1px solid #e8e9e7;
+  }
+
+  .image-link {
+    display: block;
+    overflow: hidden;
+    background: #e7edf1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .image-link img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .3s ease;
+  }
+
+  .image-link:hover img {
+    transform: scale(1.035);
+  }
+
+  .meta {
+    color: #477fa6;
+    font-size: 9px;
+    margin: 0 0 10px;
+  }
+
+  .meta span {
+    color: #9da8ae;
+  }
+
+  h3 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-weight: 400;
+    font-size: 27px;
+    margin: 0 0 8px;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #75818a;
+    margin: 0;
+  }
+
+  .number {
+    color: #a2abb0;
+    text-align: right;
+  }
+
+  .about {
+    border-top: 1px solid #e8e9e7;
+    padding: 55px 9% 75px;
+  }
+
+  .about > p:last-child {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 27px;
+    max-width: 480px;
+    line-height: 1.35;
+    margin-top: 20px;
+  }
+
+  footer {
+    border-top: 1px solid #e8e9e7;
+    padding: 25px 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer span {
+    color: #929ba1;
+    font-size: 9px;
+  }
+
+  @media (max-width: 650px) {
+    .header {
+      padding: 0 6%;
+    }
+
+    .intro {
+      padding: 85px 7% 70px;
+    }
+
+    h1 {
+      font-size: 65px;
+    }
+
+    .archive {
+      padding: 45px 7% 65px;
+    }
+
+    .archive-heading span {
+      font-size: 8px;
+    }
+
+    .article {
+      grid-template-columns: 105px 1fr;
+      gap: 15px;
+    }
+
+    .number {
+      display: none;
+    }
+
+    h3 {
+      font-size: 22px;
+    }
+
+    .description {
+      font-size: 12px;
+    }
+
+    .about {
+      padding: 45px 7% 60px;
+    }
+
+    footer {
+      padding: 22px 6%;
+    }
+
+    footer span {
+      font-size: 7px;
+    }
+  }
+</style>
