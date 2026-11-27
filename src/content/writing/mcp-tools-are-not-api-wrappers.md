@@ -5,10 +5,10 @@ title: "MCP tools are not API wrappers"
 description: "The client is different this time … and forever"
 date: "25 JUL 2026"
 category: "ENGINEERING"
-image: "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/climate/2023/12/ImageWall5_1920x1200-80.jpg"
-imageAlt: "The Blue Marble view of Earth from space"
-imageCredit: "NASA Goddard Space Flight Center; image by Reto Stöckli"
-imageCreditUrl: "https://science.nasa.gov/resource/blue-marble/"
+image: "/images/carina-nebula.jpg"
+imageAlt: "The Cosmic Cliffs in the Carina Nebula, captured by the James Webb Space Telescope"
+imageCredit: "NASA, ESA, CSA, and STScI"
+imageCreditUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 When you’re building an MCP server on top of an existing service, the obvious move is to map your tools to your endpoints. One endpoint so one tool. Makes sense, right?
@@ -20,6 +20,10 @@ Wrong, duh.
 A UI knows exactly what sequence of calls to make and why. An LLM agent sees a flat list of tools and has to figure out what to do with them (up to some context window shenanigans). If your tools are atomic operations designed to be composed in specific sequences, the agent will try to compose them, fail, and fill the gap with whatever its training suggests.
 
 ## Could we actually map API calls to tool calls?
+
+![The 2 patterns of API construction (yes they can be considered one)](/images/1-n.jpg)
+
+*The 2 patterns of API construction (yes they can be considered one)*
 
 ### 1 → 1
 
@@ -46,6 +50,10 @@ API errors bubble up as status codes. Tool errors go back into the context windo
 ## Context cost
 
 Every tool definition burns tokens before the agent does anything. Tool granularity is implicitly a token budget decision (few frame it that way, but it is).
+
+![Two different tool call behaviours](/images/coco.jpg)
+
+*Two different tool call behaviours*
 
 Say you have a retrieval tool that returns K documents averaging N tokens each. Context cost per call: O(NK). Call that tool M times across a task: O(MNK). That number gets bad fast. Build a tool that returns summaries or semantic chunks instead of full documents plus their id for retrieval, bring N down to n where n << N then you can have a second tool for READ(id) which costs about N tokens, and tada:
 

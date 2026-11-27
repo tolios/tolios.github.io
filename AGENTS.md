@@ -479,7 +479,7 @@ The site should not look like a NASA website, nor should it imply NASA affiliati
 
 ### Publication name
 
-`FIELDNOTES®` has been used as a temporary brand name in the current design.
+`GLAUKE®` has been used as a temporary brand name in the current design.
 
 It is not necessarily the final publication name.
 
