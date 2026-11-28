@@ -5,10 +5,6 @@ title: "Taste in the Age of Summonable Intelligence"
 description: "Can we not throw out the baby with the bathwater"
 date: "26 JUL 2026"
 category: "WRITING"
-image: "/images/cosmic-wreath.jpg"
-imageAlt: "NASA Missions Spot Cosmic ‘Wreath’ Displaying Stellar Circle of Life, captured by the James Webb Space Telescope"
-imageCredit: "NASA, ESA, CSA, and STScI"
-imageCreditUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 The word is changed. I feel it in the LinkedIn. I feel it in the emails. I smell it in the Substacks. Em dashes everywhere. Rocket emojis whenever a product is launching. Much that once was personality is lost, for none who write remember choosing a word.

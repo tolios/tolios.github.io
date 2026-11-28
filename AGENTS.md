@@ -315,10 +315,6 @@ title: "My New Article"
 description: "A short introduction to the article."
 date: 2026-11-28
 category: "ESSAY"
-image: "/images/my-cover.jpg"
-imageAlt: "Description of the cover image"
-imageCredit: "Photographer or source"
-imageCreditUrl: "https://example.com"
 ---
 ```
 
@@ -479,7 +475,7 @@ The site should not look like a NASA website, nor should it imply NASA affiliati
 
 ### Publication name
 
-`GLAUKE®` has been used as a temporary brand name in the current design.
+`/ˈɣlaf.ci/®` has been used as a temporary brand name in the current design.
 
 It is not necessarily the final publication name.
 

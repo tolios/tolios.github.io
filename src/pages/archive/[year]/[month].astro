@@ -1,0 +1,436 @@
+
+---
+import { getCollection } from 'astro:content';
+import SEO from '../../../components/SEO.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('writing');
+  const months = new Map();
+
+  for (const article of articles) {
+    const date = article.data.date;
+    const year = String(date.getFullYear());
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const key = `${year}-${month}`;
+
+    if (!months.has(key)) {
+      months.set(key, []);
+    }
+
+    months.get(key).push(article);
+  }
+
+  return Array.from(months.entries()).map(([key, articles]) => {
+    const [year, month] = key.split('-');
+
+    return {
+      params: { year, month },
+      props: {
+        year,
+        month,
+        articles: articles.sort(
+          (a, b) => b.data.date.getTime() - a.data.date.getTime()
+        ),
+      },
+    };
+  });
+}
+
+const { year, month, articles } = Astro.props;
+
+const monthName = new Date(
+  Number(year),
+  Number(month) - 1,
+  1
+).toLocaleDateString('en-US', { month: 'long' });
+
+const title = `${monthName} ${year}`;
+
+const formatDate = (date: Date) =>
+  date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: '2-digit',
+    year: 'numeric',
+  }).toUpperCase();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080f1d" />
+
+    <SEO
+      title={`${title} — GLAUKE`}
+      description={`Browse articles published in ${title} on GLAUKE, the personal blog of Apostolos Kakampakos.`}
+      image="/images/social-preview.jpg"
+      imageAlt="/ˈɣlaf.ci/ — GLAUKE"
+      type="website"
+      url={`/archive/${year}/${month}/`}
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <a class="brand" href="/">
+          <span class="brand-name">GLAUKE</span>
+          <span class="brand-ipa">/ˈɣlaf.ci/</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="/">WRITING</a>
+          <a href="/about/">ABOUT</a>
+        </nav>
+      </header>
+
+      <main>
+
+        <section class="archive">
+          <div class="archive-heading">
+            <div>
+              <p class="section-label">ARCHIVE / {year}</p>
+              <h2>{title}</h2>
+            </div>
+            <span>{articles.length} ARTICLES</span>
+          </div>
+
+          <div class="article-list">
+            {articles.map((article, index) => (
+              <a class="article" href={`/writing/${article.id}/`}>
+                <div class="article-info">
+                  <p class="meta">
+                    {article.data.category}
+                    <span>·</span>
+                    {formatDate(article.data.date)}
+                  </p>
+                  <h3>{article.data.title}</h3>
+                  <p class="description">{article.data.description}</p>
+                </div>
+
+                <div class="article-end">
+                  <span class="number">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span class="arrow">↗</span>
+                </div>
+              </a>
+            ))}
+          </div>
+
+          <a class="back-link" href="/">← Back to all writing</a>
+        </section>
+      </main>
+
+      <footer>
+        <span>© {new Date().getFullYear()} /ˈɣlaf.ci/</span>
+        <a href="#">BACK TO TOP ↑</a>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(*) {
+    box-sizing: border-box;
+  }
+
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    margin: 0;
+    background-color: #080f1d;
+    color: #182638;
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #ffffff99 50%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, #ffffff77 50%, transparent 100%),
+      radial-gradient(1px 1px at 45% 65%, #ffffff88 50%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, #ffffff66 50%, transparent 100%);
+    background-size: 310px 310px, 430px 430px, 270px 270px, 370px 370px;
+    background-attachment: fixed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .page {
+    width: min(1120px, calc(100% - 64px));
+    margin: 42px auto;
+    background: #fff;
+    min-height: calc(100vh - 84px);
+    box-shadow: 0 15px 70px #00000030;
+  }
+
+  .header {
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e7ebf0;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #286ba5;
+  }
+
+  .brand-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .brand-ipa {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .3px;
+  }
+
+  nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  nav a,
+  .eyebrow,
+  .section-label,
+  .meta,
+  .number,
+  footer span,
+  footer a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .8px;
+  }
+
+  nav a {
+    color: #526174;
+  }
+
+  nav a:hover {
+    color: #286ba5;
+  }
+
+  .intro {
+    padding: 52px 7% 48px;
+    border-bottom: 1px solid #e7ebf0;
+  }
+
+  .eyebrow {
+    color: #286ba5;
+    margin: 0 0 17px;
+  }
+
+  h1 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(40px, 5vw, 57px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin: 0 0 16px;
+  }
+
+  h1 em {
+    color: #286ba5;
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  .intro-text {
+    max-width: 560px;
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0;
+  }
+
+  .archive {
+    padding: 52px 7% 75px;
+  }
+
+  .archive-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px;
+  }
+
+  .section-label {
+    color: #286ba5;
+    margin: 0 0 10px;
+  }
+
+  h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 31px;
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .archive-heading > span {
+    color: #8995a5;
+    font-size: 9px;
+  }
+
+  .article {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 22px;
+    padding: 23px 4px;
+    border-top: 1px solid #e7ebf0;
+    transition: background .2s ease, padding .2s ease;
+  }
+
+  .article:hover {
+    background: #f8fafc;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .article-info {
+    min-width: 0;
+  }
+
+  .meta {
+    color: #286ba5;
+    font-size: 9px;
+    margin: 0 0 9px;
+  }
+
+  .meta span {
+    color: #8995a5;
+    padding: 0 4px;
+  }
+
+  .article h3 {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.35;
+    margin: 0 0 7px;
+  }
+
+  .article:hover h3 {
+    color: #286ba5;
+  }
+
+  .description {
+    font-size: 13px;
+    line-height: 1.75;
+    color: #526174;
+    margin: 0;
+  }
+
+  .article-end {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-shrink: 0;
+  }
+
+  .number {
+    color: #8995a5;
+  }
+
+  .arrow {
+    color: #286ba5;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+
+  .article:hover .arrow {
+    opacity: 1;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 35px;
+    color: #286ba5;
+    font-size: 13px;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  footer {
+    border-top: 1px solid #e7ebf0;
+    padding: 23px 7%;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  footer span,
+  footer a {
+    color: #8995a5;
+    font-size: 9px;
+  }
+
+  @media (max-width: 650px) {
+    .page {
+      width: calc(100% - 30px);
+      margin: 15px auto;
+    }
+
+    .header {
+      min-height: 66px;
+      padding: 0 6%;
+    }
+
+    nav {
+      gap: 19px;
+    }
+
+    .intro {
+      padding: 43px 7% 38px;
+    }
+
+    .archive {
+      padding: 40px 7% 55px;
+    }
+
+    h2 {
+      font-size: 27px;
+    }
+
+    .article {
+      padding: 19px 2px;
+      gap: 10px;
+    }
+
+    .article h3 {
+      font-size: 19px;
+    }
+
+    .description {
+      font-size: 12px;
+    }
+
+    .number {
+      display: none;
+    }
+
+    .arrow {
+      opacity: 1;
+    }
+  }
+</style>

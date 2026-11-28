@@ -5,10 +5,6 @@ title: "MCP tools are not API wrappers"
 description: "The client is different this time … and forever"
 date: "25 JUL 2026"
 category: "ENGINEERING"
-image: "/images/carina-nebula.jpg"
-imageAlt: "The Cosmic Cliffs in the Carina Nebula, captured by the James Webb Space Telescope"
-imageCredit: "NASA, ESA, CSA, and STScI"
-imageCreditUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 When you’re building an MCP server on top of an existing service, the obvious move is to map your tools to your endpoints. One endpoint so one tool. Makes sense, right?

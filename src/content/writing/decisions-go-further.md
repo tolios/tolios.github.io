@@ -5,10 +5,6 @@ title: "Decisions go further"
 description: "The under-appreciated space of decision problems"
 date: "26 NOV 2026"
 category: "ENGINEERING"
-image: "/images/jupiter.jpg"
-imageAlt: "Jupiter at a glance, captured by the Hubble Space Telescope"
-imageCredit: "NASA, ESA, CSA, and STScI"
-imageCreditUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 Looking back at the announcement of [JEV](https://typesafe.ai/blog/introducing-system-one-models-and-jev) back in September, I distinctly remember 3 groups of people in AI, those (like me) who liked it alot, those who frankly didn’t see the point and finally those who don’t have X (formerly known as Twitter). After a few days people started to (as you would expect) playing [Doom](https://www.reddit.com/r/accelerate/comments/1whr9gv/jev_playing_doom_in_real_time_with_10_decisions/) with decision models, or started building/reading [cookbooks](https://docs.typesafe.ai/patterns) about what one can do. So naturally I brought it up to the office and got as one would expect absolutely denied by the entire team.

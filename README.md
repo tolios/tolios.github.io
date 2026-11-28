@@ -1,6 +1,6 @@
-# GLAUKE — Publishing Guide
+# /ˈɣlaf.ci/ — Publishing Guide
 
-Welcome! This is the publishing guide for GLAUKE.
+Welcome! This is the publishing guide for /ˈɣlaf.ci/.
 
 The website is powered by Astro. Articles are written in Markdown and stored in `src/content/writing/`. The homepage and individual article pages are generated automatically.
 

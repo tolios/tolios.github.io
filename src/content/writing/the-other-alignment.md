@@ -5,10 +5,6 @@ title: "The Other Alignment"
 description: "The quest to reach human-machine homonoia"
 date: "03 AUG 2026"
 category: "DEVELOPMENT, ALIGNMENT"
-image: "/images/galaxies-miri.jpg"
-imageAlt: "Galaxies Colliding, captured by the James Webb Space Telescope"
-imageCredit: "NASA, ESA, CSA, and STScI"
-imageCreditUrl: "https://creativecommons.org/licenses/by/2.0/"
 ---
 
 A few weeks ago some colleagues and I finished a ticket-to-PR agent pipeline. You give it a ticket, it comes back with a pull request. It works, truly. The first few times felt like magic, then the PRs started landing at two, three, five hundred lines and I lost track of where I was. Not “is this correct” (I could review that, eventually & painfully). What I couldn’t get back was the hundred small decisions made along the way. A default chosen over another default. An edge case handled this way instead of that way, because something had to be decided and the coding agent simply acted. None of that shows up in the diff. It shows up as behaviour, already resolved and shipped.

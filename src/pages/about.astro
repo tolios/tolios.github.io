@@ -1,0 +1,258 @@
+
+---
+import /ˈɣlaf.ci/ from '../components//ˈɣlaf.ci/.astro';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080e1b" />
+
+    <SEO
+      title="About — /ˈɣlaf.ci/"
+      description="About Apostolos Kakampakos, engineer and researcher."
+      type="website"
+      url="/about/"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand-group">
+          <a class="brand" href="/">
+            <span class="brand-name">GLAUKE</span>
+            <span class="ipa">/ˈɣlaf.ci/</span>
+          </a>
+
+          <span class="site-description">
+            personal blogspot of Apostolos Kakampakos
+          </span>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="/">HOME</a>
+          <a href="/about/" aria-current="page">ABOUT</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="about-text">
+          <p>
+            I'm Apostolos, an engineer/researcher with a particular
+            interest in artificial intelligence, machine learning,
+            and natural language processing. (Former physicist)
+          </p>
+
+          <p>
+            I'm fascinated by the questions surrounding intelligence,
+            how we understand it, and how we might build systems
+            capable of it.
+          </p>
+
+          <p>
+            Outside these interests, I'm simply curious about a lot
+            of things. This website is a place to explore and share
+            some of them.
+          </p>
+        </div>
+      </main>
+
+      <footer>
+        <span>© {new Date().getFullYear()} /ˈɣlaf.ci/</span>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :root {
+    --accent: #286ba5;
+    --text: #202630;
+    --text-secondary: #68717d;
+    --border: #e5e8ec;
+    --muted: #9299a3;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 45px 20px;
+    min-height: 100vh;
+    color: #e8edf5;
+    font-family: 'Inter', sans-serif;
+    background-color: #080e1b;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #ffffff88 50%, transparent),
+      radial-gradient(1px 1px at 80% 30%, #ffffff66 50%, transparent),
+      radial-gradient(1px 1px at 40% 75%, #ffffff77 50%, transparent),
+      radial-gradient(1px 1px at 90% 85%, #ffffff55 50%, transparent),
+      radial-gradient(1px 1px at 25% 55%, #ffffff55 50%, transparent);
+    background-size: 190px 190px, 250px 250px, 220px 220px, 300px 300px, 170px 170px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .page {
+    max-width: 1050px;
+    min-height: 700px;
+    margin: 0 auto;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 15px 70px #0006;
+  }
+
+  .header {
+    min-height: 105px;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .brand {
+    color: var(--accent);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    letter-spacing: -0.8px;
+  }
+
+  .ipa {
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-top: 5px;
+  }
+
+  .site-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding-left: 25px;
+    border-left: 1px solid var(--border);
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+  }
+
+  nav a {
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  main {
+    min-height: 480px;
+    padding: 55px 7% 75px;
+  }
+
+  .about-text {
+    max-width: 650px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .about-text p {
+    margin: 0 0 20px;
+  }
+
+  footer {
+    padding: 18px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 650px) {
+    body {
+      padding: 15px 10px;
+    }
+
+    .header {
+      padding: 20px;
+      min-height: 90px;
+    }
+
+    .brand-group {
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+
+    .ipa {
+      font-size: 9px;
+    }
+
+    .site-description {
+      max-width: 130px;
+      padding-left: 12px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    nav {
+      gap: 14px;
+    }
+
+    nav a {
+      font-size: 9px;
+    }
+
+    main {
+      padding: 40px 7% 55px;
+    }
+
+    .about-text {
+      font-size: 12px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .site-description {
+      max-width: 105px;
+      font-size: 9px;
+    }
+  }
+</style>
