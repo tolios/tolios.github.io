@@ -1,0 +1,742 @@
+---
+import { getCollection, render } from 'astro:content';
+import SEO from '../../components/SEO.astro';
+
+export async function getStaticPaths() {
+  const ARTICLES_PER_PAGE = 12;
+  const allArticles = (await getCollection('writing')).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+  );
+
+  const totalPages = Math.ceil(allArticles.length / ARTICLES_PER_PAGE);
+
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => {
+    const page = i + 2;
+    const start = (page - 1) * ARTICLES_PER_PAGE;
+
+    return {
+      params: { page: String(page) },
+      props: {
+        articles: allArticles.slice(start, start + ARTICLES_PER_PAGE),
+        currentPage: page,
+        totalPages,
+        allArticles,
+      },
+    };
+  });
+}
+
+const {
+  articles,
+  currentPage,
+  totalPages,
+  allArticles,
+} = Astro.props;
+
+const renderedArticles = await Promise.all(
+  articles.map(async (article) => {
+    const { Content } = await render(article);
+    return { ...article, Content };
+  })
+);
+
+const months = [...new Set(
+  allArticles.map((article) => {
+    const date = article.data.date;
+    return `${date.getFullYear()}/${String(date.getMonth() + 1).padStart(2, '0')}`;
+  })
+)];
+
+const formatMonth = (monthKey) => {
+  const [year, month] = monthKey.split('/');
+  return new Date(Number(year), Number(month) - 1, 1)
+    .toLocaleDateString('en-US', {
+      month: 'long',
+      year: 'numeric',
+    });
+};
+
+const formatDate = (date) =>
+  date.toLocaleDateString('en-US', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#080e1b" />
+
+    <SEO
+      title={`/ˈɣlaf.ci/ — Apostolos Kakampakos | Page ${currentPage}`}
+      description="The personal blogspot of Apostolos Kakampakos."
+      image="/images/social-preview.jpg"
+      type="website"
+      url={`/page/${currentPage}/`}
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand-group">
+          <a class="brand" href="/">
+            <span class="brand-name">GLAUKE</span>
+            <span class="ipa">/ˈɣlaf.ci/</span>
+          </a>
+
+          <span class="site-description">
+            personal blogspot of Apostolos Kakampakos
+          </span>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="/about/">ABOUT</a>
+        </nav>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-title">ARCHIVE</div>
+
+          <ul class="month-list">
+            {months.map((month) => {
+              const [year, monthNumber] = month.split('/');
+
+              return (
+                <li>
+                  <a href={`/archive/${year}/${monthNumber}/`}>
+                    {formatMonth(month)}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </aside>
+
+        <section class="articles">
+          {renderedArticles.map((article) => (
+            <article class="article">
+              <div class="article-meta">
+                <time datetime={article.data.date.toISOString()}>
+                  {formatDate(article.data.date)}
+                </time>
+
+                {article.data.category && (
+                  <span class="category">
+                    {article.data.category}
+                  </span>
+                )}
+              </div>
+
+              <h2>
+                <a href={`/writing/${article.id}/`}>
+                  {article.data.title}
+                </a>
+              </h2>
+
+              {article.data.description && (
+                <p class="description">
+                  {article.data.description}
+                </p>
+              )}
+
+              <div class="article-content">
+                <article.Content />
+              </div>
+
+              <div class="article-footer">
+                <a
+                  class="read-more"
+                  href={`/writing/${article.id}/`}
+                >
+                  READ IN FOCUSED VIEW
+                  <span>↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+
+          {articles.length === 0 && (
+            <p class="empty-state">No articles published yet.</p>
+          )}
+
+        {totalPages > 1 && (
+            <nav class="pagination" aria-label="Article pagination">
+                <span class="pagination-info">
+                PAGE {currentPage} OF {totalPages}
+                </span>
+
+                <div class="pagination-links">
+                {currentPage > 2 && (
+                    <a
+                    class="page-previous"
+                    href={`/page/${currentPage - 1}/`}
+                    >
+                    ← PREVIOUS
+                    </a>
+                )}
+
+                {currentPage === 2 && (
+                    <a class="page-previous" href="/">
+                    ← PREVIOUS
+                    </a>
+                )}
+
+                {currentPage < totalPages && (
+                    <a
+                    class="page-next"
+                    href={`/page/${currentPage + 1}/`}
+                    >
+                    NEXT →
+                    </a>
+                )}
+                </div>
+            </nav>
+            )}  
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>© {new Date().getFullYear()} /ˈɣlaf.ci/</span>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  :root {
+    --accent: #286ba5;
+    --text: #202630;
+    --text-secondary: #68717d;
+    --border: #e5e8ec;
+    --muted: #9299a3;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 45px 20px;
+    min-height: 100vh;
+    color: #e8edf5;
+    font-family: 'Inter', sans-serif;
+    background-color: #080e1b;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #ffffff88 50%, transparent),
+      radial-gradient(1px 1px at 80% 30%, #ffffff66 50%, transparent),
+      radial-gradient(1px 1px at 40% 75%, #ffffff77 50%, transparent),
+      radial-gradient(1px 1px at 90% 85%, #ffffff55 50%, transparent),
+      radial-gradient(1px 1px at 25% 55%, #ffffff55 50%, transparent);
+    background-size:
+      190px 190px,
+      250px 250px,
+      220px 220px,
+      300px 300px,
+      170px 170px;
+    background-attachment: fixed;
+  }
+
+  .page {
+    max-width: 1050px;
+    min-height: 700px;
+    margin: 0 auto;
+    background: #fff;
+    color: var(--text);
+    box-shadow: 0 15px 70px #0006;
+  }
+
+  /* HEADER */
+
+  .header {
+    min-height: 105px;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .brand {
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .brand-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    letter-spacing: -0.8px;
+  }
+
+  .ipa {
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-top: 5px;
+  }
+
+  .site-description {
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding-left: 25px;
+    border-left: 1px solid var(--border);
+  }
+
+  nav a {
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  nav a:hover,
+  .month-list a:hover {
+    color: var(--accent);
+  }
+
+  /* MAIN LAYOUT */
+
+  .layout {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    min-height: 550px;
+  }
+
+  /* SIDEBAR */
+
+  .sidebar {
+    padding: 42px 22px 50px 28px;
+    border-right: 1px solid var(--border);
+  }
+
+  .sidebar-title {
+    margin-bottom: 20px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .month-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .month-list li {
+    margin-bottom: 13px;
+  }
+
+  .month-list a {
+    color: var(--text-secondary);
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.5;
+  }
+
+  /* ARTICLES */
+
+  .articles {
+    padding: 45px 7% 65px;
+    min-width: 0;
+  }
+
+  .article {
+    padding: 0 0 42px;
+    margin-bottom: 42px;
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .article:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+
+  .article-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+  }
+
+  .category {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 9px;
+  }
+
+  .article h2 {
+    margin: 0 0 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+
+  .article h2 a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .article h2 a:hover {
+    color: var(--accent);
+  }
+
+  .description {
+    margin: 0 0 25px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* RENDERED MARKDOWN / MDX */
+
+  .article-content {
+    color: #303b49;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+  }
+
+  .article-content :global(p) {
+    margin: 0 0 18px;
+  }
+
+  .article-content :global(h1),
+  .article-content :global(h2),
+  .article-content :global(h3),
+  .article-content :global(h4) {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text);
+    line-height: 1.4;
+    margin: 32px 0 14px;
+  }
+
+  .article-content :global(h1) {
+    font-size: 27px;
+  }
+
+  .article-content :global(h2) {
+    font-size: 23px;
+  }
+
+  .article-content :global(h3) {
+    font-size: 19px;
+  }
+
+  .article-content :global(h4) {
+    font-size: 16px;
+  }
+
+  .article-content :global(a) {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 4px;
+  }
+
+  .article-content :global(figure) {
+    margin: 25px 0;
+  }
+
+  .article-content :global(figcaption) {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  .article-content :global(pre) {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 18px;
+    margin: 22px 0;
+    background: #f3f5f8;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .article-content :global(code) {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.9em;
+  }
+
+  .article-content :global(:not(pre) > code) {
+    background: #f1f3f6;
+    padding: 2px 5px;
+    border-radius: 3px;
+  }
+
+  .article-content :global(blockquote) {
+    border-left: 3px solid var(--accent);
+    margin: 25px 0;
+    padding: 5px 20px;
+    color: var(--text-secondary);
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    padding-left: 25px;
+    margin: 15px 0 22px;
+  }
+
+  .article-content :global(li) {
+    margin-bottom: 7px;
+  }
+
+  .article-content :global(hr) {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 35px 0;
+  }
+
+  .article-content :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .article-content :global(th),
+  .article-content :global(td) {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .article-content :global(th) {
+    background: #f3f5f8;
+  }
+
+  /* FOCUSED VIEW LINK */
+
+  .article-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #f0f1f3;
+  }
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    transition: gap 0.2s ease;
+  }
+
+  .read-more:hover {
+    gap: 14px;
+  }
+
+  .read-more span {
+    font-size: 14px;
+  }
+
+  .empty-state {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* FOOTER */
+
+  .footer {
+    padding: 18px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 650px) {
+    body {
+      padding: 15px 10px;
+    }
+
+    .header {
+      padding: 20px;
+      min-height: 90px;
+    }
+
+    .brand-group {
+      gap: 12px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+    }
+
+    .ipa {
+      font-size: 9px;
+    }
+
+    .site-description {
+      max-width: 130px;
+      padding-left: 12px;
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      grid-template-columns: 115px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      padding: 30px 12px 35px 15px;
+    }
+
+    .articles {
+      padding: 30px 18px 45px;
+    }
+
+    .article h2 {
+      font-size: 20px;
+    }
+
+    .article-content {
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .article-content :global(h1) {
+      font-size: 23px;
+    }
+
+    .article-content :global(h2) {
+      font-size: 20px;
+    }
+
+    .description {
+      font-size: 11px;
+    }
+
+    .month-list a {
+      font-size: 10px;
+    }
+
+    nav a {
+      font-size: 9px;
+    }
+  }
+
+  @media (max-width: 390px) {
+    .site-description {
+      max-width: 105px;
+      font-size: 9px;
+    }
+
+    .layout {
+      grid-template-columns: 100px minmax(0, 1fr);
+    }
+
+    .articles {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+  }
+
+  /* PAGINATION */
+
+  .pagination {
+    padding: 25px 0 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    }
+
+    .pagination-info {
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    }
+
+    .pagination-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    }
+
+    .page-next,
+    .page-previous {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    }
+
+    .page-next:hover,
+    .page-previous:hover {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    }
+    
+</style>

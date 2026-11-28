@@ -1,6 +1,6 @@
 
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import SEO from '../../../components/SEO.astro';
 
 export async function getStaticPaths() {
@@ -38,15 +38,24 @@ export async function getStaticPaths() {
 
 const { year, month, articles } = Astro.props;
 
+const renderedArticles = await Promise.all(
+  articles.map(async (article) => {
+    const { Content } = await render(article);
+    return { ...article, Content };
+  })
+);
+
 const monthName = new Date(
   Number(year),
   Number(month) - 1,
   1
-).toLocaleDateString('en-US', { month: 'long' });
+).toLocaleDateString('en-US', {
+  month: 'long',
+});
 
 const title = `${monthName} ${year}`;
 
-const formatDate = (date: Date) =>
+const formatDate = (date) =>
   date.toLocaleDateString('en-US', {
     month: 'short',
     day: '2-digit',
@@ -71,6 +80,7 @@ const formatDate = (date: Date) =>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -79,6 +89,7 @@ const formatDate = (date: Date) =>
 
   <body>
     <div class="page">
+
       <header class="header">
         <a class="brand" href="/">
           <span class="brand-name">GLAUKE</span>
@@ -92,40 +103,71 @@ const formatDate = (date: Date) =>
       </header>
 
       <main>
-
         <section class="archive">
+
           <div class="archive-heading">
             <div>
               <p class="section-label">ARCHIVE / {year}</p>
               <h2>{title}</h2>
             </div>
+
             <span>{articles.length} ARTICLES</span>
           </div>
 
           <div class="article-list">
-            {articles.map((article, index) => (
-              <a class="article" href={`/writing/${article.id}/`}>
+
+            {renderedArticles.map((article, index) => (
+              <article class="article">
+
                 <div class="article-info">
+
                   <p class="meta">
                     {article.data.category}
                     <span>·</span>
                     {formatDate(article.data.date)}
                   </p>
-                  <h3>{article.data.title}</h3>
-                  <p class="description">{article.data.description}</p>
+
+                  <h3>
+                    <a href={`/writing/${article.id}/`}>
+                      {article.data.title}
+                    </a>
+                  </h3>
+
+                  {article.data.description && (
+                    <p class="description">
+                      {article.data.description}
+                    </p>
+                  )}
+
+                  <div class="article-content">
+                    <article.Content />
+                  </div>
+
+                  <a
+                    class="read-more"
+                    href={`/writing/${article.id}/`}
+                  >
+                    READ IN FOCUSED VIEW
+                    <span>↗</span>
+                  </a>
+
                 </div>
 
                 <div class="article-end">
                   <span class="number">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span class="arrow">↗</span>
                 </div>
-              </a>
+
+              </article>
             ))}
+
           </div>
 
-          <a class="back-link" href="/">← Back to all writing</a>
+          <a class="back-link" href="/">
+            ← Back to all writing
+          </a>
+
         </section>
       </main>
 
@@ -133,6 +175,7 @@ const formatDate = (date: Date) =>
         <span>© {new Date().getFullYear()} /ˈɣlaf.ci/</span>
         <a href="#">BACK TO TOP ↑</a>
       </footer>
+
     </div>
   </body>
 </html>
@@ -157,7 +200,11 @@ const formatDate = (date: Date) =>
       radial-gradient(1px 1px at 80% 10%, #ffffff77 50%, transparent 100%),
       radial-gradient(1px 1px at 45% 65%, #ffffff88 50%, transparent 100%),
       radial-gradient(1px 1px at 90% 80%, #ffffff66 50%, transparent 100%);
-    background-size: 310px 310px, 430px 430px, 270px 270px, 370px 370px;
+    background-size:
+      310px 310px,
+      430px 430px,
+      270px 270px,
+      370px 370px;
     background-attachment: fixed;
   }
 
@@ -173,6 +220,8 @@ const formatDate = (date: Date) =>
     min-height: calc(100vh - 84px);
     box-shadow: 0 15px 70px #00000030;
   }
+
+  /* HEADER */
 
   .header {
     min-height: 76px;
@@ -210,7 +259,6 @@ const formatDate = (date: Date) =>
   }
 
   nav a,
-  .eyebrow,
   .section-label,
   .meta,
   .number,
@@ -229,38 +277,7 @@ const formatDate = (date: Date) =>
     color: #286ba5;
   }
 
-  .intro {
-    padding: 52px 7% 48px;
-    border-bottom: 1px solid #e7ebf0;
-  }
-
-  .eyebrow {
-    color: #286ba5;
-    margin: 0 0 17px;
-  }
-
-  h1 {
-    font-family: "Space Grotesk", sans-serif;
-    font-size: clamp(40px, 5vw, 57px);
-    font-weight: 500;
-    line-height: 1.12;
-    letter-spacing: -2px;
-    margin: 0 0 16px;
-  }
-
-  h1 em {
-    color: #286ba5;
-    font-style: normal;
-    font-weight: 500;
-  }
-
-  .intro-text {
-    max-width: 560px;
-    color: #526174;
-    font-size: 14px;
-    line-height: 1.85;
-    margin: 0;
-  }
+  /* ARCHIVE */
 
   .archive {
     padding: 52px 7% 75px;
@@ -270,6 +287,7 @@ const formatDate = (date: Date) =>
     display: flex;
     justify-content: space-between;
     align-items: end;
+    gap: 15px;
     margin-bottom: 25px;
   }
 
@@ -278,7 +296,7 @@ const formatDate = (date: Date) =>
     margin: 0 0 10px;
   }
 
-  h2 {
+  .archive-heading h2 {
     font-family: "Space Grotesk", sans-serif;
     font-size: 31px;
     font-weight: 500;
@@ -287,27 +305,25 @@ const formatDate = (date: Date) =>
 
   .archive-heading > span {
     color: #8995a5;
+    font-family: "IBM Plex Mono", monospace;
     font-size: 9px;
+    white-space: nowrap;
   }
+
+  /* ARTICLES */
 
   .article {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 22px;
-    padding: 23px 4px;
+    padding: 30px 4px 38px;
     border-top: 1px solid #e7ebf0;
-    transition: background .2s ease, padding .2s ease;
-  }
-
-  .article:hover {
-    background: #f8fafc;
-    padding-left: 12px;
-    padding-right: 12px;
   }
 
   .article-info {
     min-width: 0;
+    flex: 1;
   }
 
   .meta {
@@ -326,10 +342,10 @@ const formatDate = (date: Date) =>
     font-weight: 500;
     font-size: 22px;
     line-height: 1.35;
-    margin: 0 0 7px;
+    margin: 0 0 10px;
   }
 
-  .article:hover h3 {
+  .article h3 a:hover {
     color: #286ba5;
   }
 
@@ -337,29 +353,174 @@ const formatDate = (date: Date) =>
     font-size: 13px;
     line-height: 1.75;
     color: #526174;
-    margin: 0;
+    margin: 0 0 24px;
   }
+
+  /* RENDERED MARKDOWN / MDX */
+
+  .article-content {
+    color: #303b49;
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: break-word;
+  }
+
+  .article-content :global(p) {
+    margin: 0 0 18px;
+  }
+
+  .article-content :global(h1),
+  .article-content :global(h2),
+  .article-content :global(h3),
+  .article-content :global(h4) {
+    font-family: "Space Grotesk", sans-serif;
+    color: #182638;
+    line-height: 1.4;
+    margin: 32px 0 14px;
+  }
+
+  .article-content :global(h1) {
+    font-size: 27px;
+  }
+
+  .article-content :global(h2) {
+    font-size: 23px;
+  }
+
+  .article-content :global(h3) {
+    font-size: 19px;
+  }
+
+  .article-content :global(h4) {
+    font-size: 16px;
+  }
+
+  .article-content :global(a) {
+    color: #286ba5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 4px;
+  }
+
+  .article-content :global(figure) {
+    margin: 25px 0;
+  }
+
+  .article-content :global(figcaption) {
+    text-align: center;
+    color: #8995a5;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  .article-content :global(pre) {
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 18px;
+    margin: 22px 0;
+    background: #f3f5f8;
+    border: 1px solid #e7ebf0;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .article-content :global(code) {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: .9em;
+  }
+
+  .article-content :global(:not(pre) > code) {
+    background: #f1f3f6;
+    padding: 2px 5px;
+    border-radius: 3px;
+  }
+
+  .article-content :global(blockquote) {
+    border-left: 3px solid #286ba5;
+    margin: 25px 0;
+    padding: 5px 20px;
+    color: #526174;
+  }
+
+  .article-content :global(ul),
+  .article-content :global(ol) {
+    padding-left: 25px;
+    margin: 15px 0 22px;
+  }
+
+  .article-content :global(li) {
+    margin-bottom: 7px;
+  }
+
+  .article-content :global(hr) {
+    border: none;
+    border-top: 1px solid #e7ebf0;
+    margin: 35px 0;
+  }
+
+  .article-content :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .article-content :global(th),
+  .article-content :global(td) {
+    padding: 10px 12px;
+    border: 1px solid #e7ebf0;
+    text-align: left;
+  }
+
+  .article-content :global(th) {
+    background: #f3f5f8;
+  }
+
+  /* FOCUSED VIEW LINK */
+
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 20px;
+    color: #286ba5;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .7px;
+    transition: gap .2s ease;
+  }
+
+  .read-more:hover {
+    gap: 14px;
+  }
+
+  .read-more span {
+    font-size: 14px;
+  }
+
+  /* ARTICLE NUMBER */
 
   .article-end {
     display: flex;
-    align-items: center;
-    gap: 17px;
+    align-items: flex-start;
     flex-shrink: 0;
+    padding-top: 2px;
   }
 
   .number {
     color: #8995a5;
   }
 
-  .arrow {
-    color: #286ba5;
-    opacity: 0;
-    transition: opacity .2s ease;
-  }
-
-  .article:hover .arrow {
-    opacity: 1;
-  }
+  /* BACK LINK */
 
   .back-link {
     display: inline-block;
@@ -371,6 +532,8 @@ const formatDate = (date: Date) =>
   .back-link:hover {
     text-decoration: underline;
   }
+
+  /* FOOTER */
 
   footer {
     border-top: 1px solid #e7ebf0;
@@ -384,6 +547,8 @@ const formatDate = (date: Date) =>
     color: #8995a5;
     font-size: 9px;
   }
+
+  /* RESPONSIVE */
 
   @media (max-width: 650px) {
     .page {
@@ -400,25 +565,34 @@ const formatDate = (date: Date) =>
       gap: 19px;
     }
 
-    .intro {
-      padding: 43px 7% 38px;
-    }
-
     .archive {
       padding: 40px 7% 55px;
     }
 
-    h2 {
+    .archive-heading h2 {
       font-size: 27px;
     }
 
     .article {
-      padding: 19px 2px;
+      padding: 23px 2px 30px;
       gap: 10px;
     }
 
     .article h3 {
       font-size: 19px;
+    }
+
+    .article-content {
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .article-content :global(h1) {
+      font-size: 23px;
+    }
+
+    .article-content :global(h2) {
+      font-size: 20px;
     }
 
     .description {
@@ -427,10 +601,6 @@ const formatDate = (date: Date) =>
 
     .number {
       display: none;
-    }
-
-    .arrow {
-      opacity: 1;
     }
   }
 </style>
