@@ -1,6 +1,7 @@
 
 ---
 import { getCollection } from 'astro:content';
+import SEO from '../components/SEO.astro';
 
 const articles = (await getCollection('writing'))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -18,15 +19,15 @@ const formatDate = (date: Date) =>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <meta
-      name="description"
-      content="The personal website of Apostolos. Writing about artificial intelligence, machine learning, research, and other things worth thinking about."
-    />
-
     <meta name="theme-color" content="#080f1d" />
 
-    <title>Blog</title>
-
+    <SEO
+      title="Ideas, research and curiosities"
+      description="The personal website of Apostolos. Writing about artificial intelligence, machine learning, research, and other things worth thinking about."
+      image="/images/social-preview.jpg"
+      type="website"
+      url="/"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
