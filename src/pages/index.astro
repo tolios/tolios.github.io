@@ -17,37 +17,66 @@ const formatDate = (date: Date) =>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="An independent publication exploring ideas, observations and the world around us." />
-    <title>GLAUKE — Independent Publication</title>
+
+    <meta
+      name="description"
+      content="The personal website of Apostolos. Writing about artificial intelligence, machine learning, research, and other things worth thinking about."
+    />
+
+    <meta name="theme-color" content="#080f1d" />
+
+    <title>Blog</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
   <body>
     <header class="header">
-      <a class="brand" href="/">GLAUKE<span>®</span></a>
+      <a class="brand" href="/">HOME</a>
+
       <nav>
-        <a href="#writing">ARCHIVE</a>
+        <a href="#writing">WRITING</a>
         <a href="#about">ABOUT</a>
       </nav>
     </header>
 
     <main>
       <section class="intro">
-        <p class="eyebrow">INDEPENDENT PUBLICATION <span>—</span> VOL. 001</p>
-        <h1>Observations<br />from <em>somewhere.</em></h1>
+        <p class="eyebrow">PERSONAL WEBSITE <span>—</span> EST. 2026</p>
+
+        <h1>
+          Ideas, research<br />
+          and <em>curiosities.</em>
+        </h1>
+
         <p class="intro-text">
-          Hi there, I'm Apostolos, welcome to my personal webpage! 
-          I'm an Engineer and passionate about research in the field of AI. 
-          I’m currently trying to keep up with cutting edge research on NLP/NLU and AGI
+          Hi, I'm Apostolos. I'm an engineer interested in artificial
+          intelligence, machine learning, and the broader questions
+          surrounding technology and intelligence.
+
+          This is where I write about research I find interesting,
+          ideas I'm exploring, things I'm learning, and occasionally
+          whatever else happens to catch my attention.
         </p>
+
+        <a class="explore-link" href="#writing">
+          EXPLORE MY WRITING <span>↓</span>
+        </a>
       </section>
 
       <section class="archive" id="writing">
         <div class="archive-heading">
-          <h2>Latest writing</h2>
-          <span>ALL ARTICLES</span>
+          <div>
+            <p class="section-label">01 / THE ARCHIVE</p>
+            <h2>Recent writing</h2>
+          </div>
+          <span>RESEARCH, NOTES & OTHER THOUGHTS</span>
         </div>
 
         <div class="articles">
@@ -74,7 +103,9 @@ const formatDate = (date: Date) =>
                   </a>
                 </h3>
 
-                <p class="description">{article.data.description}</p>
+                <p class="description">
+                  {article.data.description}
+                </p>
               </div>
 
               <span class="number">
@@ -86,36 +117,83 @@ const formatDate = (date: Date) =>
       </section>
 
       <section class="about" id="about">
-        <p class="eyebrow">ABOUT THIS PUBLICATION</p>
-        <p>
-          An independent space for thinking, writing and
-          looking a little closer at the world.
-        </p>
+        <div class="about-content">
+          <p class="section-label">02 / ABOUT</p>
+
+          <h2>A little about me.</h2>
+
+          <p>
+            I'm Apostolos, an engineer with a particular interest in
+            artificial intelligence, machine learning, and natural
+            language processing.
+
+            I'm fascinated by the questions surrounding intelligence,
+            how we understand it, and how we might build systems
+            capable of it.
+
+            Outside these interests, I'm simply curious about a lot
+            of things. This website is a place to explore and share
+            some of them.
+          </p>
+        </div>
       </section>
     </main>
 
     <footer>
-      <a class="brand" href="/">GLAUKE<span>®</span></a>
-      <span>INDEPENDENTLY PUBLISHED · 2026</span>
+      <span>© {new Date().getFullYear()}</span>
     </footer>
   </body>
 </html>
 
 <style>
+  :root {
+    color-scheme: dark;
+
+    --bg: #080f1d;
+    --surface: #101c2d;
+    --border: #293b52;
+
+    --text-primary: #f4f7fc;
+    --text-secondary: #c0ccda;
+    --text-muted: #9aabc0;
+
+    --accent: #78bfff;
+    --accent-hover: #a4d5ff;
+  }
+
   :global(*) {
     box-sizing: border-box;
   }
 
   :global(html) {
     scroll-behavior: smooth;
+    scroll-padding-top: 30px;
   }
 
   :global(body) {
     margin: 0;
-    background: #fafaf8;
-    color: #17283b;
+    background-color: var(--bg);
+    color: var(--text-primary);
     font-family: "DM Sans", sans-serif;
     -webkit-font-smoothing: antialiased;
+
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #ffffff99 50%, transparent 100%),
+      radial-gradient(1px 1px at 80% 10%, #ffffff77 50%, transparent 100%),
+      radial-gradient(1px 1px at 45% 65%, #ffffff88 50%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, #ffffff66 50%, transparent 100%),
+      radial-gradient(1px 1px at 25% 90%, #ffffff66 50%, transparent 100%),
+      radial-gradient(ellipse at 75% 15%, #163b6033, transparent 55%);
+
+    background-size:
+      310px 310px,
+      430px 430px,
+      270px 270px,
+      370px 370px,
+      490px 490px,
+      100% 100%;
+
+    background-attachment: fixed;
   }
 
   a {
@@ -123,26 +201,30 @@ const formatDate = (date: Date) =>
     text-decoration: none;
   }
 
+  /* HEADER */
+
   .header {
     height: 76px;
     padding: 0 9%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 1px solid #e8e9e7;
+    border-bottom: 1px solid var(--border);
+    background: #080f1df2;
   }
 
   .brand {
+    font-family: "Space Grotesk", sans-serif;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 2px;
+    color: var(--text-primary);
   }
 
   .brand span {
-    color: #3475a5;
-    font-size: 9px;
-    vertical-align: top;
-    margin-left: 3px;
+    color: var(--accent);
+    font-size: 17px;
+    margin-left: 2px;
   }
 
   nav {
@@ -150,72 +232,117 @@ const formatDate = (date: Date) =>
     gap: 30px;
   }
 
-  nav a, .eyebrow, .archive-heading span,
-  .meta, .number, footer span {
-    font-family: "DM Mono", monospace;
+  nav a,
+  .eyebrow,
+  .section-label,
+  .archive-heading > span,
+  .meta,
+  .number,
+  footer span,
+  .explore-link {
+    font-family: "IBM Plex Mono", monospace;
     font-size: 10px;
     letter-spacing: 1px;
   }
 
   nav a {
-    color: #64717c;
+    color: var(--text-secondary);
+    transition: color .2s ease;
   }
 
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  /* INTRO */
+
   .intro {
-    padding: 105px 9% 85px;
-    max-width: 1000px;
+    padding: 115px 9% 105px;
+    max-width: 1050px;
   }
 
   .eyebrow {
-    color: #477fa6;
+    color: var(--accent);
+    margin: 0;
   }
 
   .eyebrow span {
-    color: #a6afb5;
+    color: var(--text-muted);
   }
 
   h1 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-size: clamp(62px, 8vw, 94px);
-    font-weight: 400;
-    line-height: .98;
-    letter-spacing: -2px;
-    margin: 35px 0 25px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(58px, 8vw, 94px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    margin: 35px 0 28px;
+    color: var(--text-primary);
   }
 
   h1 em {
-    color: #477fa6;
-    font-weight: 400;
+    color: var(--accent);
+    font-weight: 500;
+    font-style: normal;
   }
 
   .intro-text {
-    max-width: 410px;
-    color: #687581;
+    max-width: 470px;
+    color: var(--text-secondary);
     font-size: 15px;
-    line-height: 1.8;
+    line-height: 1.9;
+    margin: 0;
   }
 
+  .explore-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 32px;
+    color: var(--accent);
+    font-size: 10px;
+    transition: color .2s ease;
+  }
+
+  .explore-link:hover {
+    color: var(--accent-hover);
+  }
+
+  .explore-link span {
+    font-size: 16px;
+  }
+
+  /* ARCHIVE */
+
   .archive {
-    padding: 55px 9% 90px;
-    border-top: 1px solid #e8e9e7;
+    padding: 65px 9% 95px;
+    border-top: 1px solid var(--border);
   }
 
   .archive-heading {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
+    align-items: end;
+    margin-bottom: 35px;
+  }
+
+  .section-label {
+    color: var(--accent);
+    margin: 0 0 12px;
   }
 
   h2 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-size: 32px;
-    font-weight: 400;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 34px;
+    font-weight: 500;
+    color: var(--text-primary);
     margin: 0;
+    letter-spacing: -1px;
   }
 
-  .archive-heading span {
-    color: #929ba1;
+  .archive-heading > span {
+    color: var(--text-muted);
+    font-size: 9px;
   }
 
   .article {
@@ -223,14 +350,14 @@ const formatDate = (date: Date) =>
     grid-template-columns: 190px 1fr 30px;
     gap: 28px;
     align-items: center;
-    padding: 22px 0;
-    border-top: 1px solid #e8e9e7;
+    padding: 23px 0;
+    border-top: 1px solid var(--border);
   }
 
   .image-link {
     display: block;
     overflow: hidden;
-    background: #e7edf1;
+    background: var(--surface);
     aspect-ratio: 16 / 10;
   }
 
@@ -247,84 +374,131 @@ const formatDate = (date: Date) =>
   }
 
   .meta {
-    color: #477fa6;
+    color: var(--accent);
     font-size: 9px;
     margin: 0 0 10px;
   }
 
   .meta span {
-    color: #9da8ae;
+    color: var(--text-muted);
+    padding: 0 3px;
   }
 
   h3 {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-weight: 400;
-    font-size: 27px;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+    font-size: 23px;
+    letter-spacing: -.5px;
     margin: 0 0 8px;
+    color: var(--text-primary);
+  }
+
+  h3 a {
+    transition: color .2s ease;
+  }
+
+  h3 a:hover {
+    color: var(--accent);
   }
 
   .description {
     font-size: 13px;
-    line-height: 1.6;
-    color: #75818a;
+    line-height: 1.75;
+    color: var(--text-secondary);
     margin: 0;
   }
 
   .number {
-    color: #a2abb0;
+    color: var(--text-muted);
     text-align: right;
   }
 
+  /* ABOUT */
+
   .about {
-    border-top: 1px solid #e8e9e7;
-    padding: 55px 9% 75px;
+    border-top: 1px solid var(--border);
+    padding: 75px 9% 90px;
   }
 
-  .about > p:last-child {
-    font-family: "Instrument Serif", Georgia, serif;
-    font-size: 27px;
-    max-width: 480px;
-    line-height: 1.35;
-    margin-top: 20px;
+  .about-content {
+    max-width: 570px;
   }
+
+  .about h2 {
+    margin-bottom: 22px;
+  }
+
+  .about-content > p:last-child {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    margin: 0;
+  }
+
+  /* FOOTER */
 
   footer {
-    border-top: 1px solid #e8e9e7;
-    padding: 25px 9%;
+    border-top: 1px solid var(--border);
+    padding: 26px 9%;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
 
   footer span {
-    color: #929ba1;
+    color: var(--text-muted);
     font-size: 9px;
   }
+
+  /* RESPONSIVE */
 
   @media (max-width: 650px) {
     .header {
       padding: 0 6%;
+      height: 68px;
+    }
+
+    nav {
+      gap: 20px;
     }
 
     .intro {
-      padding: 85px 7% 70px;
+      padding: 85px 7% 75px;
     }
 
     h1 {
-      font-size: 65px;
+      font-size: clamp(48px, 11vw, 65px);
+      letter-spacing: -2px;
+    }
+
+    .intro-text {
+      font-size: 14px;
     }
 
     .archive {
-      padding: 45px 7% 65px;
+      padding: 50px 7% 65px;
     }
 
-    .archive-heading span {
+    .archive-heading {
+      align-items: start;
+      gap: 15px;
+    }
+
+    .archive-heading > span {
+      max-width: 125px;
+      text-align: right;
+      line-height: 1.7;
       font-size: 8px;
+    }
+
+    h2 {
+      font-size: 29px;
     }
 
     .article {
       grid-template-columns: 105px 1fr;
       gap: 15px;
+      padding: 19px 0;
     }
 
     .number {
@@ -332,15 +506,25 @@ const formatDate = (date: Date) =>
     }
 
     h3 {
-      font-size: 22px;
+      font-size: 19px;
+    }
+
+    .meta {
+      font-size: 8px;
+      letter-spacing: .5px;
     }
 
     .description {
       font-size: 12px;
+      line-height: 1.6;
     }
 
     .about {
-      padding: 45px 7% 60px;
+      padding: 55px 7% 65px;
+    }
+
+    .about-content > p:last-child {
+      font-size: 14px;
     }
 
     footer {
@@ -348,7 +532,19 @@ const formatDate = (date: Date) =>
     }
 
     footer span {
-      font-size: 7px;
+      font-size: 8px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
     }
   }
 </style>
