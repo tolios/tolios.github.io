@@ -28,12 +28,15 @@ Not using AI starts to feel like not owning a car in a city with no sidewalks.
 There’s a spectrum of how people actually use these tools, and I think it matters which part of it you’re on.
 
 ### Ghostwriter
+
 On one end you prompt, it writes, you publish. The output might be technically correct, might even be useful, but it carries none of you. Most articles I read nowadays online are of this mode. There is no semblance of personal character externally, yet internally the LLM might consume a very involved prompt full of guidelines and implicit actual human text, that gets drowned from all the generated emoji…
 
 ### Proof-checker
+
 The other end of the spectrum human does the hard job of writing it all, and use AI to check that everything you wrote is reasonable, logical, no grammatical errors, all nice and tidy. The old fashioned approach!
 
 ### Murky water
+
 In between there’s the more interesting territory. This is the place I believe most should direct them selves to go to. There are some nice patterns one can use:
 
 1) interviewer pattern, where AI asks questions, extracts what you actually think, structures it and spits out something more involved, this is like the now very known grill-me skill which is usually used for coding but it can be used for other stuff like writing articles for example.
@@ -53,6 +56,7 @@ Style and taste aren’t the same thing. Style is the how, taste is the opinion 
 You can train a model on everything I’ve written and get something that sounds like me. That’s already technically feasible. But taste isn’t in the vocabulary or the rhythm. Taste is in the specific calls I would make that someone else wouldn’t, including the wrong calls, the opinions I’d stake out publicly that might not survive contact with a smart reader.
 
 ## In conclusion
+
 I don’t know if taste can survive this. I genuinely don’t. This article is written to raise the issue, not solve it. Can we potentially leverage AI with some murky hybrid approach to write articles, books, essays and for our own personality to be reflected. Our opinions, our vision, our mistakes… Remains to be read.
 
 (Btw there is a parallel conversation one can have for UI/UX and AI generated websites which follows many of the tunes and issues described here)

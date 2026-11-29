@@ -11,6 +11,7 @@
     "preview": "astro preview",
     "astro": "astro",
     "check:markdown": "node scripts/check-markdown.js",
+    "fix:markdown": "node scripts/check-markdown.js --fix",
     "preflight": "npm run build"
   },
   "dependencies": {
