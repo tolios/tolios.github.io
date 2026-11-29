@@ -9,7 +9,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:markdown": "node scripts/check-markdown.js",
+    "preflight": "npm run build"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

@@ -1,0 +1,25 @@
+
+#!/bin/sh
+
+echo ""
+echo "=================================="
+echo "       GLAUKE PREFLIGHT"
+echo "=================================="
+echo ""
+
+echo "[1/1] Building and validating site..."
+
+npm run preflight
+
+if [ $? -ne 0 ]; then
+    echo ""
+    echo "PREFLIGHT FAILED"
+    echo "Push cancelled. Fix the errors and try again."
+    exit 1
+fi
+
+echo ""
+echo "=================================="
+echo "       PREFLIGHT PASSED"
+echo "=================================="
+echo ""
