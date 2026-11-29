@@ -13,10 +13,6 @@ const writing = defineCollection({
     description: z.string(),
     date: z.coerce.date(),
     category: z.string(),
-    image: z.string().optional(),
-    imageAlt: z.string().optional(),
-    imageCredit: z.string().optional(),
-    imageCreditUrl: z.string().optional(),
   }),
 });
 

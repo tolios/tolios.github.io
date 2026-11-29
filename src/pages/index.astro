@@ -194,6 +194,7 @@ const formatDate = (date) =>
 
       <footer class="footer">
         <span>© {new Date().getFullYear()} /ˈɣlaf.ci/</span>
+        <a href="/rss.xml">RSS ↗</a>
       </footer>
 
     </div>
@@ -585,6 +586,9 @@ const formatDate = (date) =>
     font-family: 'IBM Plex Mono', monospace;
     font-size: 9px;
     letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   /* RESPONSIVE */
