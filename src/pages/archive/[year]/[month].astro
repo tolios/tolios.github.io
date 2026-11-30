@@ -2,6 +2,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SEO from '../../../components/SEO.astro';
+import '../../../styles/global.css';
 
 export async function getStaticPaths() {
   const articles = await getCollection('writing');
@@ -181,32 +182,6 @@ const formatDate = (date) =>
 </html>
 
 <style>
-  :global(*) {
-    box-sizing: border-box;
-  }
-
-  :global(html) {
-    scroll-behavior: smooth;
-  }
-
-  :global(body) {
-    margin: 0;
-    background-color: #080f1d;
-    color: #182638;
-    font-family: "DM Sans", sans-serif;
-    -webkit-font-smoothing: antialiased;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, #ffffff99 50%, transparent 100%),
-      radial-gradient(1px 1px at 80% 10%, #ffffff77 50%, transparent 100%),
-      radial-gradient(1px 1px at 45% 65%, #ffffff88 50%, transparent 100%),
-      radial-gradient(1px 1px at 90% 80%, #ffffff66 50%, transparent 100%);
-    background-size:
-      310px 310px,
-      430px 430px,
-      270px 270px,
-      370px 370px;
-    background-attachment: fixed;
-  }
 
   a {
     color: inherit;

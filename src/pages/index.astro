@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SEO from '../components/SEO.astro';
+import '../styles/global.css';
 
 const allArticles = (await getCollection('writing')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -202,43 +203,6 @@ const formatDate = (date) =>
 </html>
 
 <style>
-  :root {
-    --accent: #286ba5;
-    --text: #202630;
-    --text-secondary: #68717d;
-    --border: #e5e8ec;
-    --muted: #9299a3;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    margin: 0;
-    padding: 45px 20px;
-    min-height: 100vh;
-    color: #e8edf5;
-    font-family: 'Inter', sans-serif;
-    background-color: #080e1b;
-    background-image:
-      radial-gradient(1px 1px at 10% 20%, #ffffff88 50%, transparent),
-      radial-gradient(1px 1px at 80% 30%, #ffffff66 50%, transparent),
-      radial-gradient(1px 1px at 40% 75%, #ffffff77 50%, transparent),
-      radial-gradient(1px 1px at 90% 85%, #ffffff55 50%, transparent),
-      radial-gradient(1px 1px at 25% 55%, #ffffff55 50%, transparent);
-    background-size:
-      190px 190px,
-      250px 250px,
-      220px 220px,
-      300px 300px,
-      170px 170px;
-    background-attachment: fixed;
-  }
 
   .page {
     max-width: 1050px;
