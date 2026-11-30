@@ -49,11 +49,25 @@ const formatDate = (date) =>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#080e1b" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      name: 'GLAUKE',
+      alternateName: '/ˈɣlaf.ci/',
+      url: 'https://tolios.github.io/',
+      description: 'The personal writing space of Apostolos Kakampakos.',
+      author: {
+        '@type': 'Person',
+        name: 'Apostolos Kakampakos',
+      },
+      inLanguage: 'en',
+    })} />
 
     <SEO
       title="/ˈɣlaf.ci/ — Apostolos Kakampakos"
-      description="The personal blogspot of Apostolos Kakampakos."
+      description="GLAUKE is the personal writing space of Apostolos Kakampakos, exploring technology, intelligence, software, alignment, and ideas."
       image="/images/social-preview.jpg"
+      imageAlt="GLAUKE — Apostolos Kakampakos"
       type="website"
       url="/"
     />

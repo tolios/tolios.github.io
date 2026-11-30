@@ -31,9 +31,41 @@ const formattedDate =
     <SEO
       title={`${title} — /ˈɣlaf.ci/`}
       description={description}
+      image="/images/social-preview.jpg"
+      imageAlt={`${title} — GLAUKE`}
       type="article"
       url={Astro.url.pathname}
+      publishedTime={date instanceof Date ? date : undefined}
+      author="Apostolos Kakampakos"
     />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: title,
+        description: description,
+        image: new URL('/images/social-preview.jpg', Astro.site).href,
+        datePublished: date instanceof Date
+          ? date.toISOString()
+          : undefined,
+        author: {
+          '@type': 'Person',
+          name: 'Apostolos Kakampakos',
+        },
+        publisher: {
+          '@type': 'Person',
+          name: 'Apostolos Kakampakos',
+        },
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': new URL(Astro.url.pathname, Astro.site).href,
+        },
+        articleSection: category,
+        inLanguage: 'en',
+      })}
+    ></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,7 +102,7 @@ const formattedDate =
           <div class="heading">
             <div class="article-meta">
               {category && <span class="category">{category}</span>}
-              <time>
+              <time datetime={date instanceof Date ? date.toISOString() : undefined}>
                 {formattedDate}
               </time>
             </div>
