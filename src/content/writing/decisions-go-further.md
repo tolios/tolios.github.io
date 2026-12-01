@@ -1,4 +1,3 @@
-
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: "Decisions go further"

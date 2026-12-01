@@ -1,4 +1,3 @@
-
 ---
 layout: ../../layouts/ArticleLayout.astro
 title: "MCP tools are not API wrappers"
