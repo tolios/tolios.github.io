@@ -68,13 +68,11 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid var(--border);
 }
 
 /* Shared footer */
 .footer {
   padding: 18px 6%;
-  border-top: 1px solid var(--border);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 9px;
