@@ -1,6 +1,6 @@
 
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 import SEO from '../../../components/SEO.astro';
 import '../../../styles/global.css';
 
@@ -38,13 +38,6 @@ export async function getStaticPaths() {
 }
 
 const { year, month, articles } = Astro.props;
-
-const renderedArticles = await Promise.all(
-  articles.map(async (article) => {
-    const { Content } = await render(article);
-    return { ...article, Content };
-  })
-);
 
 const monthName = new Date(
   Number(year),
@@ -118,7 +111,7 @@ const formatDate = (date) =>
 
           <div class="article-list">
 
-            {renderedArticles.map((article, index) => (
+            {articles.map((article, index) => (
               <article class="article">
 
                 <div class="article-info">
@@ -140,18 +133,6 @@ const formatDate = (date) =>
                       {article.data.description}
                     </p>
                   )}
-
-                  <div class="article-content">
-                    <article.Content />
-                  </div>
-
-                  <a
-                    class="read-more"
-                    href={`/writing/${article.id}/`}
-                  >
-                    READ IN FOCUSED VIEW
-                    <span>↗</span>
-                  </a>
 
                 </div>
 
@@ -311,161 +292,10 @@ const formatDate = (date) =>
   }
 
   .description {
-    font-size: 13px;
-    line-height: 1.75;
-    color: var(--text-secondary);
-    margin: 0 0 24px;
-  }
-
-  /* RENDERED MARKDOWN / MDX */
-
-  .article-content {
-    color: var(--text);
-    font-size: 15px;
-    line-height: 1.75;
-    overflow-wrap: break-word;
-  }
-
-  .article-content :global(p) {
-    margin: 0 0 18px;
-  }
-
-  .article-content :global(h1),
-  .article-content :global(h2),
-  .article-content :global(h3),
-  .article-content :global(h4) {
-    font-family: "Space Grotesk", sans-serif;
-    color: var(--text);
-    line-height: 1.4;
-    margin: 32px 0 14px;
-  }
-
-  .article-content :global(h1) {
-    font-size: 27px;
-  }
-
-  .article-content :global(h2) {
-    font-size: 23px;
-  }
-
-  .article-content :global(h3) {
-    font-size: 19px;
-  }
-
-  .article-content :global(h4) {
-    font-size: 16px;
-  }
-
-  .article-content :global(a) {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .article-content :global(img) {
-    display: block;
-    max-width: 100%;
-    height: auto;
-    margin: 25px auto;
-    border-radius: 4px;
-  }
-
-  .article-content :global(figure) {
-    margin: 25px 0;
-  }
-
-  .article-content :global(figcaption) {
-    text-align: center;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 8px;
-  }
-
-  .article-content :global(pre) {
-    overflow-x: auto;
-    max-width: 100%;
-    padding: 18px;
-    margin: 22px 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    font-size: 12px;
-    line-height: 1.7;
-  }
-
-  .article-content :global(code) {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: .9em;
-  }
-
-  .article-content :global(:not(pre) > code) {
-    background: var(--surface);
-    padding: 2px 5px;
-    border-radius: 3px;
-  }
-
-  .article-content :global(blockquote) {
-    border-left: 3px solid var(--accent);
-    margin: 25px 0;
-    padding: 5px 20px;
-    color: var(--text-secondary);
-  }
-
-  .article-content :global(ul),
-  .article-content :global(ol) {
-    padding-left: 25px;
-    margin: 15px 0 22px;
-  }
-
-  .article-content :global(li) {
-    margin-bottom: 7px;
-  }
-
-  .article-content :global(hr) {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 35px 0;
-  }
-
-  .article-content :global(table) {
-    display: block;
-    width: 100%;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 12px;
-  }
-
-  .article-content :global(th),
-  .article-content :global(td) {
-    padding: 10px 12px;
-    border: 1px solid var(--border);
-    text-align: left;
-  }
-
-  .article-content :global(th) {
-    background: var(--surface);
-  }
-
-  /* FOCUSED VIEW LINK */
-
-  .read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    margin-top: 20px;
-    color: var(--accent);
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px;
-    letter-spacing: .7px;
-    transition: gap .2s ease;
-  }
-
-  .read-more:hover {
-    gap: 14px;
-  }
-
-  .read-more span {
     font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0;
   }
 
   /* ARTICLE NUMBER */
@@ -542,21 +372,8 @@ const formatDate = (date) =>
       font-size: 19px;
     }
 
-    .article-content {
-      font-size: 13px;
-      line-height: 1.85;
-    }
-
-    .article-content :global(h1) {
-      font-size: 23px;
-    }
-
-    .article-content :global(h2) {
-      font-size: 20px;
-    }
-
     .description {
-      font-size: 12px;
+      font-size: 13px;
     }
 
     .number {
