@@ -103,10 +103,13 @@ a {
 }
 
 .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 1px solid var(--border);
   border-radius: 3px;
-  padding: 5px 8px;
+  padding: 5px 6px;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -119,6 +122,12 @@ a {
 .theme-toggle:hover {
   color: var(--accent);
   border-color: var(--accent);
+}
+
+@media (max-width: 650px) {
+  .header nav {
+    gap: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
