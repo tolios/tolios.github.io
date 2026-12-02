@@ -69,7 +69,8 @@ const formatDate = (date) =>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080e1b" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <script is:inline src="/theme.js"></script>
 
     <SEO
       title={`/ˈɣlaf.ci/ — Apostolos Kakampakos | Page ${currentPage}`}
@@ -104,6 +105,7 @@ const formatDate = (date) =>
 
         <nav aria-label="Main navigation">
           <a href="/about/">ABOUT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle color theme">DARK</button>
         </nav>
       </header>
 
@@ -222,9 +224,8 @@ const formatDate = (date) =>
     max-width: 1050px;
     min-height: 700px;
     margin: 0 auto;
-    background: #fff;
+    background: transparent;
     color: var(--text);
-    box-shadow: 0 15px 70px #0006;
   }
 
   /* HEADER */
@@ -386,7 +387,7 @@ const formatDate = (date) =>
   /* RENDERED MARKDOWN / MDX */
 
   .article-content {
-    color: #303b49;
+    color: var(--text);
     font-size: 14px;
     line-height: 1.9;
     overflow-wrap: break-word;
@@ -452,7 +453,7 @@ const formatDate = (date) =>
     max-width: 100%;
     padding: 18px;
     margin: 22px 0;
-    background: #f3f5f8;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 12px;
@@ -465,7 +466,7 @@ const formatDate = (date) =>
   }
 
   .article-content :global(:not(pre) > code) {
-    background: #f1f3f6;
+    background: var(--surface);
     padding: 2px 5px;
     border-radius: 3px;
   }
@@ -509,7 +510,7 @@ const formatDate = (date) =>
   }
 
   .article-content :global(th) {
-    background: #f3f5f8;
+    background: var(--surface);
   }
 
   /* FOCUSED VIEW LINK */
@@ -517,7 +518,7 @@ const formatDate = (date) =>
   .article-footer {
     margin-top: 30px;
     padding-top: 15px;
-    border-top: 1px solid #f0f1f3;
+    border-top: 1px solid var(--border);
   }
 
   .read-more {
@@ -677,7 +678,7 @@ const formatDate = (date) =>
 
     .page-next:hover,
     .page-previous:hover {
-    color: #fff;
+    color: var(--bg);
     background: var(--accent);
     border-color: var(--accent);
     }

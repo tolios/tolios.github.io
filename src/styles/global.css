@@ -1,16 +1,46 @@
 :root {
-  --accent: #286ba5;
+  color-scheme: light dark;
+  --accent: #2d82ad;
+  --accent-hover: #22668a;
+  --bg: #f5f0e6;
+  --surface: #ece6da;
 
-  /* Text on white content areas */
-  --text: #202630;
-  --text-secondary: #68717d;
-  --border: #e5e8ec;
-  --muted: #9299a3;
+  /* Text & surfaces */
+  --text: #23201c;
+  --text-secondary: #5e574e;
+  --border: #e2dacd;
+  --muted: #8a8277;
 
   /* Fonts */
   --font-body: 'Inter', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --accent: #72b6d6;
+    --accent-hover: #91c9e3;
+    --bg: #171614;
+    --surface: #211f1c;
+
+    --text: #e7e1d7;
+    --text-secondary: #aba396;
+    --border: #2d2a25;
+    --muted: #7b746a;
+  }
+}
+
+:root[data-theme='dark'] {
+  --accent: #72b6d6;
+  --accent-hover: #91c9e3;
+  --bg: #171614;
+  --surface: #211f1c;
+
+  --text: #e7e1d7;
+  --text-secondary: #aba396;
+  --border: #2d2a25;
+  --muted: #7b746a;
 }
 
 * {
@@ -23,26 +53,11 @@ html {
 
 body {
   margin: 0;
-  padding: 45px 20px;
+  padding: 0 20px;
   min-height: 100vh;
-  color: #182638;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
-
-  /* Outer starry background */
-  background-color: #080e1b;
-  background-image:
-    radial-gradient(1px 1px at 10% 20%, #ffffff88 50%, transparent),
-    radial-gradient(1px 1px at 80% 30%, #ffffff66 50%, transparent),
-    radial-gradient(1px 1px at 40% 75%, #ffffff77 50%, transparent),
-    radial-gradient(1px 1px at 90% 85%, #ffffff55 50%, transparent),
-    radial-gradient(1px 1px at 25% 55%, #ffffff55 50%, transparent);
-  background-size:
-    190px 190px,
-    250px 250px,
-    220px 220px,
-    300px 300px,
-    170px 170px;
-  background-attachment: fixed;
 }
 
 /* Shared header */
@@ -77,6 +92,35 @@ img {
 
 a {
   color: var(--accent);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 5px 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {

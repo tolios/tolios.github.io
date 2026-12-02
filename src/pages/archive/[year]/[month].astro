@@ -68,7 +68,8 @@ const formatDate = (date) =>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080f1d" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <script is:inline src="/theme.js"></script>
 
     <SEO
       title={`${title} — GLAUKE`}
@@ -100,6 +101,7 @@ const formatDate = (date) =>
         <nav aria-label="Main navigation">
           <a href="/">WRITING</a>
           <a href="/about/">ABOUT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle color theme">DARK</button>
         </nav>
       </header>
 
@@ -190,10 +192,9 @@ const formatDate = (date) =>
 
   .page {
     width: min(1120px, calc(100% - 64px));
-    margin: 42px auto;
-    background: #fff;
-    min-height: calc(100vh - 84px);
-    box-shadow: 0 15px 70px #00000030;
+    margin: 0 auto;
+    background: transparent;
+    min-height: 100vh;
   }
 
   /* HEADER */
@@ -202,7 +203,7 @@ const formatDate = (date) =>
     display: flex;
     flex-direction: column;
     gap: 2px;
-    color: #286ba5;
+    color: var(--accent);
   }
 
   .brand-name {
@@ -240,7 +241,7 @@ const formatDate = (date) =>
   }
 
   nav a:hover {
-    color: #286ba5;
+    color: var(--accent);
   }
 
   /* ARCHIVE */
@@ -258,7 +259,7 @@ const formatDate = (date) =>
   }
 
   .section-label {
-    color: #286ba5;
+    color: var(--accent);
     margin: 0 0 10px;
   }
 
@@ -293,7 +294,7 @@ const formatDate = (date) =>
   }
 
   .meta {
-    color: #286ba5;
+    color: var(--accent);
     font-size: 9px;
     margin: 0 0 9px;
   }
@@ -312,7 +313,7 @@ const formatDate = (date) =>
   }
 
   .article h3 a:hover {
-    color: #286ba5;
+    color: var(--accent);
   }
 
   .description {
@@ -362,7 +363,7 @@ const formatDate = (date) =>
   }
 
   .article-content :global(a) {
-    color: #286ba5;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -410,7 +411,7 @@ const formatDate = (date) =>
   }
 
   .article-content :global(blockquote) {
-    border-left: 3px solid #286ba5;
+    border-left: 3px solid var(--accent);
     margin: 25px 0;
     padding: 5px 20px;
     color: #526174;
@@ -458,7 +459,7 @@ const formatDate = (date) =>
     align-items: center;
     gap: 9px;
     margin-top: 20px;
-    color: #286ba5;
+    color: var(--accent);
     font-family: "IBM Plex Mono", monospace;
     font-size: 10px;
     letter-spacing: .7px;
@@ -491,7 +492,7 @@ const formatDate = (date) =>
   .back-link {
     display: inline-block;
     margin-top: 35px;
-    color: #286ba5;
+    color: var(--accent);
     font-size: 13px;
   }
 
@@ -519,7 +520,7 @@ const formatDate = (date) =>
   @media (max-width: 650px) {
     .page {
       width: calc(100% - 30px);
-      margin: 15px auto;
+      margin: 0 auto;
     }
 
     .header {

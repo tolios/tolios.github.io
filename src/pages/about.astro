@@ -8,7 +8,8 @@ import '../styles/global.css';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#080e1b" />
+    <meta name="theme-color" content="#f5f0e6" />
+    <script is:inline src="/theme.js"></script>
 
     <SEO
       title="About — /ˈɣlaf.ci/"
@@ -42,6 +43,7 @@ import '../styles/global.css';
         <nav aria-label="Main navigation">
           <a href="/">HOME</a>
           <a href="/about/" aria-current="page">ABOUT</a>
+          <button class="theme-toggle" type="button" aria-label="Toggle color theme">DARK</button>
         </nav>
       </header>
 
@@ -84,9 +86,8 @@ import '../styles/global.css';
     max-width: 1050px;
     min-height: 700px;
     margin: 0 auto;
-    background: #fff;
+    background: transparent;
     color: var(--text);
-    box-shadow: 0 15px 70px #0006;
   }
 
   .brand-group {
