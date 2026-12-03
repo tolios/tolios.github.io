@@ -3,7 +3,7 @@
 import SEO from '../components/SEO.astro';
 import '../styles/global.css';
 
-const { frontmatter } = Astro.props;
+const { frontmatter, readingTime } = Astro.props;
 
 const {
   title,
@@ -106,6 +106,7 @@ const formattedDate =
               <time datetime={date instanceof Date ? date.toISOString() : undefined}>
                 {formattedDate}
               </time>
+              {readingTime && <span class="reading-time">{readingTime}</span>}
             </div>
 
             <h1>{title}</h1>
@@ -227,12 +228,17 @@ const formattedDate =
 
   .article-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 13px;
     margin-bottom: 13px;
     color: var(--muted);
     font-family: 'IBM Plex Mono', monospace;
     font-size: 10px;
+  }
+
+  .reading-time {
+    margin-left: auto;
   }
 
   .category {

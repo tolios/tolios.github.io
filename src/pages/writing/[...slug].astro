@@ -13,8 +13,12 @@ export async function getStaticPaths() {
 
 const { article } = Astro.props;
 const { Content } = await render(article);
+
+const wordCount = (article.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.ceil(wordCount / 200));
+const readingTime = `~ ${minutes} min read`;
 ---
 
-<ArticleLayout frontmatter={article.data}>
+<ArticleLayout frontmatter={article.data} readingTime={readingTime}>
   <Content />
 </ArticleLayout>
