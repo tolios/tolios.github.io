@@ -143,3 +143,15 @@ a {
     scroll-behavior: auto;
   }
 }
+
+/* Force text presentation for footnote backlinks (prevents emoji rendering on mobile) */
+[data-footnote-backref] {
+  font-size: 0;
+  font-variant-emoji: text;
+  text-decoration: none;
+}
+
+[data-footnote-backref]::after {
+  content: "\21A9\FE0E";
+  font-size: 0.85rem;
+}
