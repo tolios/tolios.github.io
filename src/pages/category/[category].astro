@@ -1,0 +1,34 @@
+---
+import { getCollection } from 'astro:content';
+import CategoryArchive from '../../components/CategoryArchive.astro';
+import {
+  ARTICLES_PER_PAGE,
+  groupArticlesByCategory,
+} from '../../utils/categories';
+
+export async function getStaticPaths() {
+  const allArticles = await getCollection('writing');
+  const groups = groupArticlesByCategory(allArticles);
+
+  return groups.map((group) => {
+    const totalArticles = group.articles.length;
+    const totalPages = Math.ceil(totalArticles / ARTICLES_PER_PAGE);
+
+    return {
+      params: { category: group.slug },
+      props: {
+        categoryName: group.name,
+        categorySlug: group.slug,
+        articles: group.articles.slice(0, ARTICLES_PER_PAGE),
+        currentPage: 1,
+        totalPages,
+        totalArticles,
+      },
+    };
+  });
+}
+
+const props = Astro.props;
+---
+
+<CategoryArchive {...props} />

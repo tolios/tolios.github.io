@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SEO from '../components/SEO.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
 import '../styles/global.css';
 
 const allArticles = (await getCollection('writing')).sort(
@@ -126,9 +127,7 @@ const formatDate = (date) =>
                 </time>
 
                 {article.data.category && (
-                  <span class="category">
-                    {article.data.category}
-                  </span>
+                  <CategoryLinks category={article.data.category} />
                 )}
               </div>
 

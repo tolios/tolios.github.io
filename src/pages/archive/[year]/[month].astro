@@ -2,6 +2,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SEO from '../../../components/SEO.astro';
+import CategoryLinks from '../../../components/CategoryLinks.astro';
 import '../../../styles/global.css';
 
 export async function getStaticPaths() {
@@ -117,8 +118,8 @@ const formatDate = (date) =>
                 <div class="article-info">
 
                   <p class="meta">
-                    {article.data.category}
-                    <span>·</span>
+                    <CategoryLinks category={article.data.category} />
+                    <span class="meta-sep">·</span>
                     {formatDate(article.data.date)}
                   </p>
 
@@ -269,14 +270,17 @@ const formatDate = (date) =>
   }
 
   .meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
     color: var(--accent);
     font-size: 9px;
     margin: 0 0 9px;
   }
 
-  .meta span {
+  .meta-sep {
     color: var(--muted);
-    padding: 0 4px;
+    padding: 0 6px;
   }
 
   .article h3 {

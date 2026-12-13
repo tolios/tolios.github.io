@@ -1,0 +1,51 @@
+---
+import { getCategoryHref, parseCategories } from '../utils/categories';
+
+interface Props {
+  category?: string;
+}
+
+const { category } = Astro.props;
+const categories = parseCategories(category);
+---
+
+{categories.length > 0 && (
+  <span class="category-links">
+    {categories.map((cat, index) => (
+      <>
+        {index > 0 && <span class="category-sep">, </span>}
+        <a class="category" href={getCategoryHref(cat.slug)}>
+          {cat.name}
+        </a>
+      </>
+    ))}
+  </span>
+)}
+
+<style>
+  .category-links {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .category {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .category:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .category-sep {
+    color: var(--muted);
+    white-space: pre;
+  }
+</style>

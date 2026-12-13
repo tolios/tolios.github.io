@@ -1,6 +1,7 @@
 
 ---
 import SEO from '../components/SEO.astro';
+import CategoryLinks from '../components/CategoryLinks.astro';
 import '../styles/global.css';
 
 const { frontmatter, readingTime } = Astro.props;
@@ -102,7 +103,7 @@ const formattedDate =
 
           <div class="heading">
             <div class="article-meta">
-              {category && <span class="category">{category}</span>}
+              {category && <CategoryLinks category={category} />}
               <time datetime={date instanceof Date ? date.toISOString() : undefined}>
                 {formattedDate}
               </time>
