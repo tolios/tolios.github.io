@@ -47,28 +47,40 @@ import '../styles/global.css';
       </header>
 
       <main>
-        <div class="about-text">
-          <p>
-            I'm Apostolos, an AI engineer with a background in physics
-            and a particular interest in artificial intelligence,
-            machine learning, and natural language processing.
-          </p>
+        <div class="about-layout">
+          <div class="about-text">
+            <p>
+              I'm Apostolos, an AI engineer with a background in physics
+              and a particular interest in artificial intelligence,
+              machine learning, and natural language processing.
+            </p>
 
-          <p>
-            I'm fascinated by questions surrounding intelligence:
-            how it emerges, how we understand it, and how we might
-            build systems capable of exhibiting it. My interests
-            span both the theoretical foundations of AI and its
-            practical applications.
-          </p>
+            <p>
+              I'm fascinated by questions surrounding intelligence:
+              how it emerges, how we understand it, and how we might
+              build systems capable of exhibiting it. My interests
+              span both the theoretical foundations of AI and its
+              practical applications.
+            </p>
 
-          <p>
-            Beyond AI, I'm curious about a wide range of subjects,
-            from physics and mathematics to philosophy and the
-            broader questions surrounding science and technology.
-            This website is a place to explore, document, and share
-            some of these interests.
-          </p>
+            <p>
+              Beyond AI, I'm curious about a wide range of subjects,
+              from physics and mathematics to philosophy and the
+              broader questions surrounding science and technology.
+              This website is a place to explore, document, and share
+              some of these interests.
+            </p>
+          </div>
+
+          <figure class="about-portrait">
+            <img
+              src="/images/literally-me.jpeg"
+              alt="Apostolos Kakampakos"
+              width="800"
+              height="800"
+              decoding="async"
+            />
+          </figure>
         </div>
       </main>
 
@@ -142,11 +154,35 @@ import '../styles/global.css';
     padding: 55px 7% 36px;
   }
 
+  .about-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
   .about-text {
-    max-width: 650px;
+    flex: 1;
+    max-width: 600px;
     color: var(--text-secondary);
     font-size: 13px;
     line-height: 1.85;
+  }
+
+  .about-portrait {
+    flex-shrink: 0;
+    width: 210px;
+    margin: 4px 0 0;
+  }
+
+  .about-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid var(--border);
   }
 
   .about-text p {
@@ -204,6 +240,16 @@ import '../styles/global.css';
 
     main {
       padding: 32px 6% 24px;
+    }
+
+    .about-layout {
+      flex-direction: column-reverse;
+      gap: 24px;
+    }
+
+    .about-portrait {
+      width: 150px;
+      margin: 0;
     }
 
     .about-text {
